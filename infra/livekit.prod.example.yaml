@@ -1,0 +1,26 @@
+# EXAMPLE for a self-hosted production node. NOT TESTED by the author: read LiveKit's deployment docs for your version
+# and rehearse in staging, including a forced-relay call over TLS, before relying on it.
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000          # open this UDP range (and 7881/tcp) on the host firewall
+  port_range_end: 60000
+  use_external_ip: true
+room:
+  auto_create: false               # REQUIRED. See architecture invariant 3: a stale token must not recreate a deleted room.
+redis:
+  address: redis.internal:6379     # needed once you run more than one node
+keys:
+  # Generate with `livekit-server generate-keys`. Keep out of version control; inject from your secret manager.
+  YOUR_API_KEY: YOUR_API_SECRET_AT_LEAST_32_CHARACTERS
+webhook:
+  api_key: YOUR_API_KEY
+  urls: ['https://meet.example.com/api/webhooks/livekit']   # signed with the key above; the app verifies every request
+turn:
+  enabled: true                    # LiveKit's built-in relay: UDP first, then TCP/TLS for restrictive firewalls
+  domain: turn.example.com
+  udp_port: 3478
+  tls_port: 5349                   # or 443 on a dedicated IP / behind an L4 load balancer that passes TLS through
+  cert_file: /certs/turn.crt
+  key_file: /certs/turn.key
+# Do not add traffic disguise or other measures meant to evade a regulatory block (SKILL.md section 10).

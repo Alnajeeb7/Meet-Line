@@ -1,0 +1,8 @@
+# Local development ONLY. Throwaway keys. Never expose this server to a network.
+port: 7880
+bind_addresses: ['127.0.0.1']
+rtc: {tcp_port: 7881, udp_port: 7882, use_external_ip: false, node_ip: 127.0.0.1, enable_loopback_candidate: true}
+room: {auto_create: false}     # required: a replayed token must not recreate a deleted room (architecture, invariant 3)
+keys: {devkey: secretsecretsecretsecretsecretsecret}
+webhook: {api_key: devkey, urls: ['http://127.0.0.1:3000/api/webhooks/livekit']}
+logging: {level: warn}

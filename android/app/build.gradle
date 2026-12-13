@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.meetline.android'          // the manifest deliberately has no package= (build-apk.sh adds it for aapt)
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.meetline.android'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+// No dependencies on purpose: the app uses only the platform's WebView.

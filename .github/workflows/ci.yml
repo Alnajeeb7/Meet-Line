@@ -1,0 +1,48 @@
+# NOT RUN by the author (no GitHub runner was available). The same steps were run locally; see README "Verification".
+name: ci
+on: { push: { branches: [main] }, pull_request: {} }
+env:
+  LIVEKIT_VERSION: "1.13.11"
+  DATABASE_URL: postgres://meetline:meetline@127.0.0.1:5432/meetline
+  REDIS_URL: redis://127.0.0.1:6379
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: meetline, POSTGRES_PASSWORD: meetline, POSTGRES_DB: meetline }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U meetline" --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Install LiveKit server
+        run: |
+          curl -sSL -o lk.tgz "https://github.com/livekit/livekit/releases/download/v${LIVEKIT_VERSION}/livekit_${LIVEKIT_VERSION}_linux_amd64.tar.gz"
+          tar xzf lk.tgz livekit-server && sudo mv livekit-server /usr/local/bin/
+      - run: npm run migrate
+      - name: Integration tests (real Postgres, Redis, LiveKit)
+        run: |
+          livekit-server --config infra/livekit.test.yaml & sleep 3
+          npm run test:integration
+          kill %1
+      - name: API and end-to-end tests (real browsers, fake camera)
+        run: |
+          livekit-server --config infra/livekit.dev.yaml & sleep 3
+          npx playwright install --with-deps chromium
+          scripts/test-stack.sh bash -c "npm run test:api && npm run test:e2e -- --grep-invert 'forced relay'"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-traces, path: test-results }

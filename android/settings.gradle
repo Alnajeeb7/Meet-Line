@@ -1,0 +1,9 @@
+// Android Studio / Gradle project. UNTESTED by the author (the build environment could not reach Google's Maven or the
+// Android SDK). If Android Studio suggests newer plugin versions, accept them.
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "Meetline"
+include ":app"

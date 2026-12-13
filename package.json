@@ -1,0 +1,54 @@
+{
+  "name": "meetline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-first video meetings: guest links, LiveKit SFU, waiting room, moderation, optional E2EE.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "worker": "node --import tsx src/worker/index.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test:unit": "tsx --test test/unit/*.test.ts",
+    "test:integration": "tsx --test --test-concurrency=1 test/integration.test.ts test/integration.extended.test.ts",
+    "test:api": "tsx --test --test-concurrency=1 test/api.test.ts",
+    "test:resilience": "tsx --test --test-concurrency=1 test/resilience.test.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit",
+    "test:all": "npm run test:unit && npm run test:integration && scripts/test-stack.sh bash -c 'npm run test:api && npm run test:e2e'"
+  },
+  "dependencies": {
+    "@livekit/protocol": "1.54.1",
+    "ioredis": "6.1.0",
+    "livekit-client": "2.25.0",
+    "livekit-server-sdk": "2.20.1",
+    "lucide-react": "1.79.0",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@livekit/rtc-node": "1.2.3",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.33",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Meetline</string>
+    <!-- Filled in by build-apk.sh when you pass a server address. Empty means: ask on first launch. -->
+    <string name="default_server"></string>
+
+    <string name="setup_title">Connect to your server</string>
+    <string name="setup_body">Enter the address of the Meetline server you want to use. It must start with https (for example meet.example.com), because Android only allows camera and microphone on secure sites.</string>
+    <string name="setup_hint">meet.example.com</string>
+    <string name="setup_invalid">That address isn\'t valid. Use a secure address such as meet.example.com.</string>
+    <string name="connect">Connect</string>
+
+    <string name="error_title">Can\'t open Meetline</string>
+    <string name="error_unreachable">Check your internet connection. If it works, the server address may be wrong or the server may be down.</string>
+    <string name="error_server">The server had a problem. Try again in a moment.</string>
+    <string name="error_certificate">The server\'s security certificate isn\'t trusted, so the connection was refused.</string>
+    <string name="try_again">Try again</string>
+    <string name="change_server">Change server</string>
+
+    <string name="permission_title">Camera or microphone is blocked</string>
+    <string name="permission_blocked">Android is blocking access. Open the app settings, choose Permissions, and allow the camera and microphone.</string>
+    <string name="open_settings">Open settings</string>
+
+    <string name="leave_title">Leave the meeting?</string>
+    <string name="leave_message">Going back will disconnect you from this meeting.</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Stay</string>
+    <string name="no_app_for_link">No app can open this link.</string>
+</resources>

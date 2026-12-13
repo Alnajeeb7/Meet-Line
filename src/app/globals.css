@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Design tokens: SKILL.md section 14. Dark first; one accent; borders before shadows. */
+:root {
+  --bg: #0b0c0e; --surface: #141619; --raised: #1c1f23;
+  --border: #2a2e34; --text: #eceef0; --muted: #9aa1ab;
+  --accent: #8fb4ff; --on-accent: #0b1220; --danger: #e5645f; --on-danger: #1a0908;
+  --radius-sm: 6px; --radius-md: 10px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  --ease: 160ms ease-out;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f7f7f8; --surface: #ffffff; --raised: #eef0f2;
+  --border: #d9dce1; --text: #17191c; --muted: #555c66;
+  --accent: #2456b8; --on-accent: #ffffff; --danger: #b3261e; --on-danger: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised);
+  --color-border: var(--border); --color-fg: var(--text); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger); --color-on-danger: var(--on-danger);
+  --font-sans: var(--font);
+}
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Respect reduced motion everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Glass is allowed only on the floating control bar, and it has a solid fallback. */
+.glass { background: var(--surface); border: 1px solid var(--border); }
+@supports (backdrop-filter: blur(1px)) {
+  .glass { background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px); }
+}
+/* Gradients only on the landing hero. */
+.hero-gradient { background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0; max-width: min(92vw, 28rem); width: 100%; margin: auto; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+
+.tile video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.tile[data-screen="true"] video { object-fit: contain; }
+.mirror { transform: scaleX(-1); }
+.safe-bottom { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
+
+@keyframes bars { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.speaking-bar { transform-origin: bottom; animation: bars 900ms ease-in-out infinite; }
+.speaking-bar:nth-child(2) { animation-delay: 150ms; } .speaking-bar:nth-child(3) { animation-delay: 300ms; }
